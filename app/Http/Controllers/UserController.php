@@ -18,6 +18,6 @@ class UserController extends Controller
         }
 
         $user->delete();
-        return back()->with('success', 'User berhasil dihapus!');
+        return back()->with('success', 'User berhasil dihapus');
     }
 }

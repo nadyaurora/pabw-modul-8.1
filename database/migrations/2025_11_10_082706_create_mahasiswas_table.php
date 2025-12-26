@@ -6,20 +6,25 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
+    /**
+     * Run the migrations.
+     */
     public function up(): void
     {
-        Schema::create('mahasiswas', function (Blueprint $table) {
-            // Membuat kolom pada tabel 'mahasiswas'
-            $table->id();                    // Kolom id (auto increment)
-            $table->string('nama');          // Kolom nama (varchar 255)
-            $table->string('nim')->unique(); // Kolom NIM, harus unik
-            $table->string('prodi');         // Kolom prodi (program studi)
-            $table->timestamps();            // Kolom created_at & updated_at
-        });
+       Schema::create('mahasiswas', function (Blueprint $table) {
+        $table->id();
+        $table->string('nama');
+        $table->string('nim')->unique(); // NIM harus unik
+        $table->string('prodi');
+        $table->timestamps();
+    });
     }
 
+    /**
+     * Reverse the migrations.
+     */
     public function down(): void
     {
-        Schema::dropIfExists('mahasiswas'); // Hapus tabel jika sudah ada
+        Schema::dropIfExists('mahasiswas');
     }
 };

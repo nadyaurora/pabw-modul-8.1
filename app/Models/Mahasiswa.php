@@ -10,29 +10,31 @@ class Mahasiswa extends Model
     use HasFactory;
 
     /**
-     * Nama tabel yang terhubung dengan model ini.
+     * The table associated with the model.
      *
      * @var string
      */
-    protected $table = 'mahasiswas'; // Nama tabel di database
+    protected $table = 'mahasiswas'; // nama tabel yang dihubungkan
 
     /**
-     * Kolom yang bisa diisi secara mass-assignment.
+     * The attributes that are mass assignable.
      *
      * @var array
      */
     protected $fillable = [
+
         'nama',
         'nim',
-        'prodi',
+        'prodi'
     ];
 
     /**
-     * Konversi otomatis kolom ke tipe data PHP.
+     * The attributes that should be cast.
      *
      * @var array
      */
     protected $casts = [
+
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];

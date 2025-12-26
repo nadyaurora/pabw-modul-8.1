@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
+// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -13,7 +13,7 @@ class User extends Authenticatable
     use HasFactory, Notifiable;
 
     /**
-     * Mass assignable attributes.
+     * The attributes that are mass assignable.
      *
      * @var list<string>
      */
@@ -21,11 +21,10 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'role', // pastikan kolom role bisa diisi
     ];
 
     /**
-     * Attributes hidden for serialization.
+     * The attributes that should be hidden for serialization.
      *
      * @var list<string>
      */
@@ -35,7 +34,7 @@ class User extends Authenticatable
     ];
 
     /**
-     * Attribute casts.
+     * Get the attributes that should be cast.
      *
      * @return array<string, string>
      */
@@ -46,19 +45,14 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    // ... (isi model user lainnya)
 
-    /**
-     * Relasi: satu user memiliki banyak upload.
-     */
-    public function uploads(): HasMany
+    public function uploads()
     {
         return $this->hasMany(Upload::class);
     }
 
-    /**
-     * Helper untuk cek apakah user adalah admin.
-     */
-    public function isAdmin(): bool
+    public function isAdmin()
     {
         return $this->role === 'admin';
     }

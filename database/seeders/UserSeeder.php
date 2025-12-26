@@ -13,7 +13,7 @@ class UserSeeder extends Seeder
             'name' => 'Admin',
             'email' => 'admin@example.com',
             'password' => bcrypt('password'),
-            'role' => 'admin',
+            'role' => 'admin'
         ]);
     }
 }

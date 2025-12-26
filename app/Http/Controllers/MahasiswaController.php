@@ -5,58 +5,63 @@ namespace App\Http\Controllers;
 use App\Models\Mahasiswa;
 use Illuminate\Http\Request;
 
-class MahasiswaController extends Controller // nama kelas controller harus sama dengan nama file
+class MahasiswaController extends Controller // nama kelas kontroller harus
+
 {
-    // Fungsi yang tampil secara default (menampilkan halaman index)
-    public function index()
+    public function index() // nama fungsi yang tampil secara default
     {
-        return view('mahasiswa.index'); // memanggil view resources/views/mahasiswa/index.blade.php
+        return view('mahasiswa.index');
     }
 
-    // Fungsi untuk pengambilan data JSON
-    public function getData()
+    public function getData() // fungi untuk pengambilan data JSON
     {
-        $mahasiswas = Mahasiswa::latest()->get(); // Mengambil data dari model Mahasiswa secara descending
-        return response()->json(['data' => $mahasiswas]); // Mengembalikan data dalam format JSON
+        $mahasiswas = Mahasiswa::latest()->get(); //Mengambil data dari Models
+
+        return response()->json(['data' => $mahasiswas]); // Hasil dibuat data JSON
     }
 
-    // Fungsi untuk menyimpan data ke database
-    public function store(Request $request)
+    public function store(Request $request) //fungsi untuk requst pengiriman ke
+
     {
-        $request->validate([
+        $request->validate([// sesuaikan nama kolom yang mau diisi
             'nama' => 'required',
             'nim' => 'required|unique:mahasiswas',
             'prodi' => 'required',
         ]);
 
-        Mahasiswa::create($request->all()); // Menghubungkan ke model Mahasiswa
-        return response()->json(['message' => 'Data berhasil disimpan']); // Respons JSON sukses
+        Mahasiswa::create($request->all()); // menghubugnkan ke Models
+
+        return response()->json(['message' => 'Data berhasil disimpan']); //
+
     }
 
-    // Fungsi untuk menampilkan data berdasarkan ID (edit)
-    public function edit($id)
+    public function edit($id) // fungsi edit dengan pengambilan berdasarkan ID
     {
-        $mahasiswa = Mahasiswa::find($id); // Mencocokkan ID masukan dengan model
-        return response()->json($mahasiswa); // Mengembalikan data JSON
+        $mahasiswa = Mahasiswa::find($id); //Mencocokkan ID masukan dengan
+
+        return response()->json($mahasiswa); // Respons JSON
     }
 
-    // Fungsi untuk memperbarui data di database
-    public function update(Request $request, $id)
+    public function update(Request $request, $id) //fungsi untuk Update DB
+
     {
-        $request->validate([
+        $request->validate([ // sesuaikan nama kolom yang mau diedit
             'nama' => 'required',
-            'nim' => 'required|unique:mahasiswas,nim,' . $id,
+            'nim' => 'required|unique:mahasiswas,nim,'.$id,
             'prodi' => 'required',
         ]);
 
-        Mahasiswa::find($id)->update($request->all()); // Menghubungkan ke model Mahasiswa
-        return response()->json(['message' => 'Data berhasil diperbarui']); // Respons JSON sukses
-    }
+        Mahasiswa::find($id)->update($request->all()); // menghubugnkan ke
 
-    // Fungsi untuk menghapus data berdasarkan ID
-    public function destroy($id)
+
+        return response()->json(['message' => 'Data berhasil diperbarui']);
+    } // Respons JSON ketika sukses
+
+    public function destroy($id) //fungsi hapus dengan pengambilan data dari
+
     {
-        Mahasiswa::destroy($id); // Menghapus data by ID dari database
-        return response()->json(['message' => 'Data berhasil dihapus']); // Respons JSON sukses
+        Mahasiswa::destroy($id); // Fungsi Hapus by Id dari DB
+        return response()->json(['message' => 'Data berhasil dihapus']); // Respons
+
     }
 }

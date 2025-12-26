@@ -1,8 +1,10 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Upload;
+use Illuminate\Support\Facades\Storage; // Pastikan ini ditambahkan
 
 class UploadController extends Controller
 {
@@ -15,6 +17,7 @@ class UploadController extends Controller
         // Simpan file
         $path = $request->file('file')->store('uploads', 'public');
 
+        // Simpan database
         Upload::create([
             'filename' => $request->file('file')->getClientOriginalName(),
             'filepath' => $path,
@@ -26,13 +29,15 @@ class UploadController extends Controller
 
     public function destroy(Upload $upload)
     {
-        // Pastikan hanya pemilik file yang bisa hapus
-        if ($upload->user_id !== auth()->id()) {
-            abort(403, 'Tidak boleh menghapus file orang lain.');
+        // Hanya pemilik file atau admin yang boleh hapus
+        if ($upload->user_id !== auth()->id() && !auth()->user()->isAdmin()) {
+            abort(403, 'Anda tidak berhak menghapus file ini.');
         }
 
         // Hapus file dari storage
-        \Storage::delete('public/' . $upload->filepath);
+        Storage::disk('public')->delete($upload->filepath);
+
+        // Hapus data dari database
         $upload->delete();
 
         return back()->with('success', 'File berhasil dihapus');
